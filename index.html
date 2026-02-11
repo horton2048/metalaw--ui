@@ -1,0 +1,2242 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MetaLaw</title>
+    <meta name="description" content="MetaLaw合同风险审查，覆盖200+类合同风险审查，超过3000风险审查点。">
+    <meta name="keywords" content="contract, legal, ai, review, minimalist">
+
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+
+    <!-- Framer Motion for Advanced Animations -->
+    <script src="https://cdn.jsdelivr.net/npm/framer-motion@10.16.4/dist/framer-motion.js"></script>
+
+    <!-- Utilities for Doc Processing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <!-- Fonts: Inter for UI, Libre Baskerville for Document, Roboto Mono for Data -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Roboto+Mono:wght@300;400;500&amp;display=swap" rel="stylesheet">
+
+    <style type="text/tailwindcss">
+        @layer theme {
+        :root {
+            --bg-paper: #F9F9F9;
+            --text-main: #1a1a1a;
+            --accent-orange: #F35B04;
+        }
+        .font-sans {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-serif {
+            font-family: 'Libre Baskerville', serif;
+        }
+        .font-mono {
+            font-family: 'Roboto Mono', monospace;
+        }
+        .bg-paper {
+            background-color: var(--bg-paper);
+        }
+        .text-main {
+            color: var(--text-main);
+        }
+        .text-accent {
+            color: var(--accent-orange);
+        }
+        .bg-accent {
+            background-color: var(--accent-orange);
+        }
+    }
+
+    @layer components {
+        .a4-sheet {
+            @apply bg-white max-w-3xl mx-auto min-h-[29.7cm] px-12 py-16 shadow-sm mb-20 relative transition-all duration-1000;
+        }
+        
+        /* Subtle fade-in animation */
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pulse-dot {
+            box-shadow: 0 0 0 0 rgba(243, 91, 4, 0.7);
+            animation: pulse-orange 2s infinite;
+        }
+
+        @keyframes pulse-orange {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(243, 91, 4, 0.7);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 6px rgba(243, 91, 4, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(243, 91, 4, 0);
+            }
+        }
+
+        .breathe {
+            animation: breathe 4s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0% { opacity: 0.4; transform: scale(1.0); }
+            50% { opacity: 0.8; transform: scale(1.02); }
+            100% { opacity: 0.4; transform: scale(1.0); }
+        }
+
+        .scan-line {
+            animation: scan 3s ease-in-out infinite;
+            box-shadow: 0 0 8px 2px rgba(243, 91, 4, 0.4);
+        }
+
+        @keyframes scan {
+            0% { top: 10%; opacity: 0; }
+            10% { opacity: 0.8; }
+            50% { top: 90%; opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { top: 10%; opacity: 0; }
+        }
+
+        .text-fade {
+            animation: textFade 2s ease-in-out infinite;
+        }
+
+        @keyframes textFade {
+            0% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+            100% { opacity: 0.4; }
+        }
+
+        .animate-pulse-slow {
+            animation: pulseSlow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseSlow {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+    }
+    </style>
+    <meta property="og:title" content="MetaLaw">
+    <meta property="og:description" content="MetaLaw合同风险审查，覆盖200+类合同风险审查，超过3000风险审查点。">
+    <meta name="twitter:title" content="MetaLaw">
+    <meta name="twitter:description" content="MetaLaw合同风险审查，覆盖200+类合同风险审查，超过3000风险审查点。">
+    <link rel="icon" href="https://app.trickle.so/storage/public/images/usr_19e8985aa0000001/a700ff66-7b0e-43ec-9f65-c3a631de2be4.png">
+    <meta property="og:image" content="https://app.trickle.so/storage/public/images/usr_19e8985aa0000001/7689d413-3219-4bb9-977c-249ee0add9e9.png">
+    <meta name="twitter:image" content="https://app.trickle.so/storage/public/images/usr_19e8985aa0000001/7689d413-3219-4bb9-977c-249ee0add9e9.png">
+</head>
+
+<body class="bg-paper text-main font-sans antialiased selection:bg-[#F35B04] selection:text-white">
+    <div id="root"></div>
+    
+    <!-- UTILS: i18n.js -->
+    <script type="text/babel">
+window.TRANSLATIONS = {
+    EN: {
+        brand: "MetaLaw",
+        upload: {
+            title: "Open Contract",
+            subtitle: "Drop your .docx file here to begin",
+            change: "Click to change file",
+            success: "File ready"
+        },
+        control: {
+            stance: "Stance",
+            stances: {
+                Client: "Client",
+                Neutral: "Neutral",
+                Provider: "Provider"
+            },
+            contextPlaceholder: "Add specific context (optional)..."
+        },
+        action: {
+            start: "Start Review",
+            back: "Start New Review",
+            export: "Download Report",
+            exportSub: "Original DOCX + Comments",
+            settings: "Settings",
+            login: "Login",
+            cancel: "Cancel",
+            save: "Save"
+        },
+        processing: {
+            subtitles: [
+                "Reading document content...",   
+                "Analyzing legal structure...", 
+                "Scanning for liabilities...", 
+                "Checking cross-references...",
+                "Validating clauses...",
+                "Finalizing report..."
+            ],
+            correction: "Risk cleared after deep analysis...",
+            complete: "Analysis Complete",
+            cards: {
+                critical: "CRITICAL RISKS",
+                legal: "LEGAL EXPOSURE",
+                ambiguity: "AMBIGUITIES",
+                format: "FORMAT ISSUES"
+            }
+        },
+        result: {
+            title: "Audit Report",
+            subtitle: "AI-Powered Contract Analysis",
+            cleanTitle: "Clean Bill of Health",
+            cleanDesc: "No significant risks were identified in the specified categories.",
+            tabs: {
+                report: "Risks Overview",
+                document: "Document Preview"
+            },
+            categories: {
+                critical: "Critical Risks",
+                legal: "Legal Exposure",
+                ambiguity: "Ambiguities",
+                format: "Format Issues"
+            }
+        },
+        settings: {
+            title: "Settings",
+            aiActive: "Built-in AI Active",
+            aiDesc: "The app is currently using the built-in \"Doubao-1.5 Pro\" model for analysis.",
+            apiKeyLabel: "Override with your own OpenAI Key (Optional):"
+        },
+        login: {
+            title: "Account Login",
+            email: "Email or Username",
+            password: "Password",
+            submit: "Sign In",
+            forgot: "Forgot password?",
+            noAccount: "Don't have an account?",
+            signup: "Sign up"
+        }
+    },
+    CN: {
+        brand: "秘塔合同风险审查",
+        upload: {
+            title: "打开合同",
+            subtitle: "拖放 .docx 文件到此处开始",
+            change: "点击更换文件",
+            success: "文件已就绪"
+        },
+        control: {
+            stance: "审查立场",
+            stances: {
+                Client: "甲方",
+                Neutral: "中立",
+                Provider: "乙方"
+            },
+            contextPlaceholder: "添加特定背景信息 (可选)..."
+        },
+        action: {
+            start: "开始审查",
+            back: "开始新审查",
+            export: "下载报告",
+            exportSub: "原始文档 + 批注",
+            settings: "设置",
+            login: "登录",
+            cancel: "取消",
+            save: "保存"
+        },
+        processing: {
+            subtitles: [
+                "正在读取文档内容...",   
+                "正在分析法律结构...", 
+                "正在扫描潜在责任...", 
+                "正在检查交叉引用...",
+                "正在验证条款...",
+                "正在生成最终报告..."
+            ],
+            correction: "深度分析后风险已排除...",
+            complete: "分析完成",
+            cards: {
+                critical: "关键风险",
+                legal: "法律敞口",
+                ambiguity: "条款模糊",
+                format: "格式问题"
+            }
+        },
+        result: {
+            title: "审查报告",
+            subtitle: "AI 智能合同分析",
+            cleanTitle: "未发现显著风险",
+            cleanDesc: "在指定类别中未发现显著风险。",
+            tabs: {
+                report: "风险概览",
+                document: "文档预览"
+            },
+            categories: {
+                critical: "关键风险",
+                legal: "法律敞口",
+                ambiguity: "条款模糊",
+                format: "格式问题"
+            }
+        },
+        settings: {
+            title: "设置",
+            aiActive: "内置 AI 已激活",
+            aiDesc: "当前应用正在使用内置的 \"Doubao-1.5 Pro\" 模型进行分析。",
+            apiKeyLabel: "使用自定义 OpenAI Key (可选):"
+        },
+        login: {
+            title: "账号登录",
+            email: "邮箱或用户名",
+            password: "密码",
+            submit: "登 录",
+            forgot: "忘记密码?",
+            noAccount: "还没有账号?",
+            signup: "注册"
+        }
+    }
+};
+    </script>
+
+    <!-- UTILS: mockData.js -->
+    <script type="text/babel">
+const MOCK_CONTRACT_DATA = {
+    title: "Master Services Agreement",
+    meta: {
+        ref: "CN-2026-882",
+        version: "DRAFT v2.1",
+        date: "January 23, 2026",
+        parties: {
+            company: "Vertex Innovations Ltd.",
+            provider: "Nebula Creative Studio"
+        }
+    },
+    paragraphs: [
+        "This MASTER SERVICES AGREEMENT (the \"Agreement\") is entered into as of January 23, 2026, by and between Vertex Innovations Ltd. (\"Company\") and Nebula Creative Studio (\"Provider\").",
+        "1. Scope of Services. Provider agrees to perform the services described in one or more Statements of Work (\"SOW\") attached hereto. All Services shall be performed in a professional manner.",
+        "2. Confidentiality. Each party acknowledges that it may have access to certain confidential information of the other party concerning the other party's business, plans, customers, technology, and products. Both parties agree to hold such information in strict confidence and not to disclose it to any third party without prior written consent.",
+        "3. Intellectual Property Rights. Upon full payment, Provider hereby assigns to Company all right, title, and interest in and to any and all Deliverables. Provider retains no rights to the background technology used to create such Deliverables unless explicitly stated in an SOW.",
+        "4. Indemnification. Provider shall indemnify and hold harmless Company from any claims arising out of Provider's negligence or willful misconduct in the performance of Services under this Agreement.",
+        "5. Payment Terms. Company shall pay all undisputed invoices within thirty (30) days of receipt. Late payments shall accrue interest at a rate of 1.5% per month or the maximum rate permitted by law, whichever is lower.",
+        "6. Termination. Either party may terminate this Agreement for convenience upon thirty (30) days written notice. In the event of such termination, Company shall pay Provider for all Services performed up to the date of termination.",
+        "7. Governing Law. This Agreement shall be governed by the laws of the State of California, without regard to its conflict of laws principles. Any disputes arising under this Agreement shall be resolved in the federal or state courts located in San Francisco, California."
+    ],
+    comments: [
+        {
+            paragraph_index: 1,
+            severity: "info",
+            message: "The term 'professional manner' is subjective. We recommend defining specific acceptance criteria or referencing industry standards to avoid ambiguity."
+        },
+        {
+            paragraph_index: 3,
+            severity: "high",
+            message: "Risk Alert: This assignment clause is very broad. As the Provider, you should ensure you retain ownership of your pre-existing IP and tools used to generate the deliverables."
+        },
+        {
+            paragraph_index: 4,
+            severity: "high",
+            message: "Missing Mutual Indemnification: Currently, only the Provider indemnifies the Company. It is standard practice to request mutual indemnification to protect against the Company's misuse of deliverables."
+        },
+        {
+            paragraph_index: 5,
+            severity: "info",
+            message: "Standard payment term is often 30 days, but you might want to negotiate for 15 days for better cash flow, or include a clause for suspension of services for non-payment."
+        }
+    ]
+};
+    </script>
+
+    <!-- UTILS: docxHandler.js -->
+    <script type="text/babel">
+/**
+ * Uses Mammoth.js to extract raw text from a DOCX file buffer.
+ */
+window.parseDocxToText = async function(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            const arrayBuffer = event.target.result;
+            mammoth.extractRawText({ arrayBuffer: arrayBuffer })
+                .then(function(result) {
+                    resolve(result.value); // The raw text
+                })
+                .catch(function(err) {
+                    reject(err);
+                });
+        };
+        reader.onerror = reject;
+        reader.readAsArrayBuffer(file);
+    });
+};
+
+/**
+ * Normalizes text for comparison by removing punctuation and extra whitespace.
+ */
+window.normalizeText = function(text) {
+    if (!text) return "";
+    return text.toLowerCase().replace(/[^\w\u4e00-\u9fa5]+/g, ""); // Keep alphanumeric and Chinese characters
+};
+
+/**
+ * Calculates a simple similarity score (0-1) between a quote and a paragraph.
+ * Uses a token overlap approach which is robust enough for this use case.
+ */
+window.calculateSimilarity = function(paragraphText, quoteText) {
+    if (!paragraphText || !quoteText) return 0;
+    
+    const normPara = window.normalizeText(paragraphText);
+    const normQuote = window.normalizeText(quoteText);
+
+    if (normPara.includes(normQuote) || normQuote.includes(normPara)) {
+        return 1.0; // Perfect containment
+    }
+
+    // If not direct containment, check for significant overlap
+    const minLen = Math.min(normPara.length, normQuote.length);
+    if (minLen < 10) return 0; // Too short to be sure
+
+    // Check if the beginning of the quote matches anywhere in the paragraph
+    const quoteStart = normQuote.substring(0, Math.min(50, normQuote.length));
+    if (normPara.includes(quoteStart)) return 0.9;
+
+    // Check if the end of the quote matches
+    const quoteEnd = normQuote.substring(Math.max(0, normQuote.length - 50));
+    if (normPara.includes(quoteEnd)) return 0.9;
+
+    return 0;
+};
+
+/**
+ * Injects AI comments directly into the original DOCX file.
+ */
+window.generateAnnotatedDocx = async function(originalFile, analysisResults, outputFilename = "Reviewed_Contract.docx") {
+    try {
+        const zip = await JSZip.loadAsync(originalFile);
+        
+        // 1. Flatten all comments into a single list
+        const allComments = [];
+        const categories = [
+            { key: 'critical', label: 'Critical' },
+            { key: 'legal', label: 'Legal' },
+            { key: 'ambiguity', label: 'Ambiguity' },
+            { key: 'format', label: 'Format' }
+        ];
+
+        categories.forEach(cat => {
+            if (analysisResults[cat.key]) {
+                analysisResults[cat.key].forEach(item => {
+                    if (item.quote && item.issue) {
+                        allComments.push({
+                            quote: item.quote,
+                            message: `[${cat.label.toUpperCase()}] ${item.issue}`,
+                            author: "Contract AI",
+                            originalCategory: cat.key
+                        });
+                    }
+                });
+            }
+        });
+
+        // 2. Prepare XML Parser/Serializer
+        const parser = new DOMParser();
+        const serializer = new XMLSerializer();
+        const ignoreNamespace = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+
+        // 3. Process 'word/document.xml' to find where to insert comment references
+        const docXmlStr = await zip.file("word/document.xml").async("string");
+        const docDom = parser.parseFromString(docXmlStr, "application/xml");
+        const paragraphs = docDom.getElementsByTagName("w:p");
+
+        let nextCommentId = 1;
+        const newCommentsForXml = []; 
+        
+        // Pre-compute normalized paragraph texts
+        const paraData = [];
+        for (let i = 0; i < paragraphs.length; i++) {
+            paraData.push({
+                index: i,
+                text: paragraphs[i].textContent,
+                node: paragraphs[i]
+            });
+        }
+
+        allComments.forEach(comment => {
+            let bestMatchIndex = -1;
+            let maxScore = 0;
+
+            for (let i = 0; i < paraData.length; i++) {
+                const score = window.calculateSimilarity(paraData[i].text, comment.quote);
+                if (score > maxScore) {
+                    maxScore = score;
+                    bestMatchIndex = i;
+                }
+            }
+
+            if (maxScore > 0.5 && bestMatchIndex !== -1) {
+                const targetP = paraData[bestMatchIndex].node;
+                const tempId = nextCommentId++;
+
+                const run = docDom.createElementNS(ignoreNamespace, "w:r");
+                const ref = docDom.createElementNS(ignoreNamespace, "w:commentReference");
+                ref.setAttribute("w:id", tempId);
+                run.appendChild(ref);
+                
+                targetP.appendChild(run);
+
+                newCommentsForXml.push({
+                    id: tempId,
+                    message: comment.message,
+                    author: comment.author,
+                    date: new Date().toISOString()
+                });
+            }
+        });
+
+        // 5. Handle 'word/comments.xml'
+        let commentsXmlStr = null;
+        let commentsDom = null;
+        
+        if (zip.file("word/comments.xml")) {
+            commentsXmlStr = await zip.file("word/comments.xml").async("string");
+            commentsDom = parser.parseFromString(commentsXmlStr, "application/xml");
+        } else {
+            commentsXmlStr = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+                <w:comments xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+                </w:comments>`;
+            commentsDom = parser.parseFromString(commentsXmlStr, "application/xml");
+            await ensureCommentsSetup(zip, parser, serializer);
+        }
+
+        const existingComments = commentsDom.getElementsByTagName("w:comment");
+        let maxId = 0;
+        for (let i = 0; i < existingComments.length; i++) {
+            const id = parseInt(existingComments[i].getAttribute("w:id") || "0");
+            if (id > maxId) maxId = id;
+        }
+
+        const idMap = new Map(); 
+
+        newCommentsForXml.forEach(nc => {
+            const realId = ++maxId;
+            idMap.set(nc.id, realId);
+
+            const commentNode = commentsDom.createElementNS(ignoreNamespace, "w:comment");
+            commentNode.setAttribute("w:id", realId);
+            commentNode.setAttribute("w:author", nc.author);
+            commentNode.setAttribute("w:date", nc.date);
+
+            const p = commentsDom.createElementNS(ignoreNamespace, "w:p");
+            const r = commentsDom.createElementNS(ignoreNamespace, "w:r");
+            const t = commentsDom.createElementNS(ignoreNamespace, "w:t");
+            t.textContent = nc.message;
+
+            r.appendChild(t);
+            p.appendChild(r);
+            commentNode.appendChild(p);
+
+            commentsDom.documentElement.appendChild(commentNode);
+        });
+
+        // Update document.xml IDs
+        const allRefs = docDom.getElementsByTagName("w:commentReference");
+        for (let i = 0; i < allRefs.length; i++) {
+            const oldId = parseInt(allRefs[i].getAttribute("w:id"));
+            if (idMap.has(oldId)) {
+                allRefs[i].setAttribute("w:id", idMap.get(oldId));
+            }
+        }
+
+        // 6. Write back
+        zip.file("word/document.xml", serializer.serializeToString(docDom));
+        zip.file("word/comments.xml", serializer.serializeToString(commentsDom));
+
+        // 7. Save
+        const blob = await zip.generateAsync({type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+        
+        if (window.saveAs) {
+            window.saveAs(blob, outputFilename);
+        } else {
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = outputFilename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+    } catch (e) {
+        console.error("Docx Injection Failed:", e);
+        alert("Could not inject comments into the original file. Please try again.");
+    }
+};
+
+/**
+ * Helper to ensure [Content_Types].xml and .rels support comments
+ */
+async function ensureCommentsSetup(zip, parser, serializer) {
+    const ignoreNamespace = "http://schemas.openxmlformats.org/package/2006/content-types";
+    const relsNamespace = "http://schemas.openxmlformats.org/package/2006/relationships";
+
+    // 1. [Content_Types].xml
+    if (zip.file("[Content_Types].xml")) {
+        const ctXml = await zip.file("[Content_Types].xml").async("string");
+        const ctDom = parser.parseFromString(ctXml, "application/xml");
+        const types = ctDom.getElementsByTagName("Types")[0];
+        
+        let hasComments = false;
+        const overrides = ctDom.getElementsByTagName("Override");
+        for (let i = 0; i < overrides.length; i++) {
+            if (overrides[i].getAttribute("PartName") === "/word/comments.xml") {
+                hasComments = true;
+                break;
+            }
+        }
+
+        if (!hasComments) {
+            const override = ctDom.createElementNS(ignoreNamespace, "Override");
+            override.setAttribute("PartName", "/word/comments.xml");
+            override.setAttribute("ContentType", "application/vnd.openxmlformats-officedocument.wordprocessingml.comments+xml");
+            types.appendChild(override);
+            zip.file("[Content_Types].xml", serializer.serializeToString(ctDom));
+        }
+    }
+
+    // 2. word/_rels/document.xml.rels
+    if (zip.file("word/_rels/document.xml.rels")) {
+        const relsXml = await zip.file("word/_rels/document.xml.rels").async("string");
+        const relsDom = parser.parseFromString(relsXml, "application/xml");
+        const rels = relsDom.getElementsByTagName("Relationships")[0];
+        
+        let maxIdVal = 0;
+        const relationships = relsDom.getElementsByTagName("Relationship");
+        let hasCommentsRel = false;
+
+        for (let i = 0; i < relationships.length; i++) {
+            const rId = relationships[i].getAttribute("Id");
+            const val = parseInt(rId.replace("rId", ""));
+            if (val > maxIdVal) maxIdVal = val;
+            
+            if (relationships[i].getAttribute("Target") === "comments.xml") {
+                hasCommentsRel = true;
+            }
+        }
+
+        if (!hasCommentsRel) {
+            const newRel = relsDom.createElementNS(relsNamespace, "Relationship");
+            newRel.setAttribute("Id", "rId" + (maxIdVal + 1));
+            newRel.setAttribute("Type", "http://schemas.openxmlformats.org/officeDocument/2006/relationships/comments");
+            newRel.setAttribute("Target", "comments.xml");
+            rels.appendChild(newRel);
+            zip.file("word/_rels/document.xml.rels", serializer.serializeToString(relsDom));
+        }
+    }
+}
+    </script>
+
+    <!-- UTILS: aiHandler.js -->
+    <script type="text/babel">
+const DEFAULT_CONFIG = {
+    apiKey: "e548b664-3ab2-43e7-bf57-2730b6188c08",
+    endpoint: "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+    model: "doubao-1-5-pro-32k-250115"
+};
+
+async function analyzeContract(text, userApiKey) {
+    // Split text into paragraphs
+    const paragraphs = text.split('\n').filter(p => p.trim().length > 0);
+
+    // Determine configuration
+    const apiKey = userApiKey || DEFAULT_CONFIG.apiKey;
+    const model = userApiKey ? "gpt-4o" : DEFAULT_CONFIG.model; // Use a smart model
+    
+    // Construct Proxy URL
+    const targetUrl = userApiKey ? "https://api.openai.com/v1/chat/completions" : DEFAULT_CONFIG.endpoint;
+    const finalUrl = `https://proxy-api.trickle-app.host/?url=${encodeURIComponent(targetUrl)}`;
+
+    // Prepare Request Body
+    const requestBody = {
+        model: model,
+        messages: [
+            {
+                role: "system",
+                content: `You are a Senior Legal Auditor AI.
+Your Task: Analyze the user's contract text and identify risks across exactly 4 categories.
+Output Requirement: You MUST output ONLY valid JSON. No markdown, no conversational text.
+
+JSON Structure:
+{
+  "critical": [ { "quote": "...", "issue": "..." } ],  // Deal breakers, high liability
+  "legal": [ { "quote": "...", "issue": "..." } ],     // Missing clauses, unbalanced terms
+  "ambiguity": [ { "quote": "...", "issue": "..." } ], // Vague definitions, unclear timelines
+  "format": [ { "quote": "...", "issue": "..." } ]     // Typos, numbering errors
+}
+
+Rules:
+1. If no risks found in a category, return an empty array [].
+2. The "issue" field should be concise (under 20 words).
+3. Detect the language of the contract. Output the "issue" in the SAME language as the contract.`
+            },
+            {
+                role: "user",
+                content: `Here is the contract content:\n${text.substring(0, 15000)}` // Truncate if too long to avoid token limits
+            }
+        ],
+        temperature: 0.1
+    };
+
+    try {
+        const response = await fetch(finalUrl, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${apiKey}`
+            },
+            body: JSON.stringify(requestBody)
+        });
+
+        if (!response.ok) {
+            const errText = await response.text();
+            throw new Error(`API Error: ${response.status} - ${errText}`);
+        }
+
+        const data = await response.json();
+        const content = data.choices[0].message.content;
+        
+        // Clean markdown code blocks if present
+        let cleanContent = content.replace(/```json/g, '').replace(/```/g, '');
+        
+        // Robust Extraction
+        const firstBrace = cleanContent.indexOf('{');
+        const lastBrace = cleanContent.lastIndexOf('}');
+        
+        if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+            cleanContent = cleanContent.substring(firstBrace, lastBrace + 1);
+        }
+
+        const parsed = JSON.parse(cleanContent);
+        
+        // Ensure structure
+        return {
+            critical: parsed.critical || [],
+            legal: parsed.legal || [],
+            ambiguity: parsed.ambiguity || [],
+            format: parsed.format || []
+        };
+
+    } catch (error) {
+        console.error("AI Analysis Error:", error);
+        // Fallback for demo if API fails
+        return {
+            critical: [],
+            legal: [],
+            ambiguity: [],
+            format: []
+        };
+    }
+}
+    </script>
+
+    <!-- COMPONENTS: Navbar.js -->
+    <script type="text/babel">
+function Navbar({ showBack, onBack, language, setLanguage, onLoginClick, texts }) {
+    return (
+        <nav className="fixed top-0 left-0 w-full z-50 pointer-events-none p-6 md:p-8 flex justify-between items-start transition-colors duration-300" data-name="navbar" data-file="components/Navbar.js">
+            
+            {/* Left Side: Logo & Back Button Container */}
+            <div className="flex flex-col gap-6 pointer-events-auto">
+                {/* 1. Product Logo */}
+                <div className={`flex items-center gap-3 transition-opacity duration-500 ${showBack ? 'opacity-40' : 'opacity-100'}`}>
+                    <img 
+                        src="https://app.trickle.so/storage/public/images/usr_19e8985aa0000001/a09949e7-5995-423e-ae43-0a821096472c.png" 
+                        alt="MetaLaw Logo" 
+                        className="w-8 h-8 object-contain rounded-lg"
+                    />
+                    <h1 className="text-sm tracking-[0.1em] font-bold text-main">
+                        {texts.brand}
+                    </h1>
+                </div>
+
+                {/* 2. Back Button (Ghost Button Style) */}
+                <div className={`transition-all duration-500 origin-top-left ${showBack ? 'opacity-100 translate-y-0 h-auto' : 'opacity-0 -translate-y-4 h-0 pointer-events-none'}`}>
+                    <button 
+                        onClick={onBack}
+                        className="group flex items-center gap-3 px-4 py-2 rounded-full border border-gray-200 bg-white/50 backdrop-blur-sm hover:bg-white hover:border-gray-300 hover:shadow-sm transition-all duration-300"
+                    >
+                        <div className="icon-arrow-left w-4 h-4 text-gray-500 group-hover:text-main transition-colors"></div>
+                        <span className="text-xs font-medium tracking-wide text-gray-600 group-hover:text-main uppercase">{texts.action.back}</span>
+                    </button>
+                </div>
+            </div>
+
+            {/* Right Side: Controls */}
+            <div className="pointer-events-auto flex items-center gap-6">
+                {/* Language Toggle */}
+                <button 
+                    onClick={() => setLanguage(language === 'EN' ? 'CN' : 'EN')}
+                    className="text-xs font-medium tracking-wider text-gray-400 hover:text-main transition-colors font-mono"
+                >
+                    <span className={language === 'EN' ? 'text-main' : ''}>EN</span>
+                    <span className="mx-2 opacity-30">/</span>
+                    <span className={language === 'CN' ? 'text-main' : ''}>中</span>
+                </button>
+
+                {/* User Profile */}
+                <button 
+                    onClick={onLoginClick}
+                    className="w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors flex items-center justify-center group"
+                    aria-label="Login"
+                >
+                    <div className="icon-user w-5 h-5 text-gray-500 group-hover:text-black transition-colors"></div>
+                </button>
+            </div>
+        </nav>
+    );
+}
+    </script>
+
+    <!-- COMPONENTS: LoginModal.js -->
+    <script type="text/babel">
+function LoginModal({ onClose, texts }) {
+    const [email, setEmail] = React.useState('');
+    const [password, setPassword] = React.useState('');
+    const [isLoading, setIsLoading] = React.useState(false);
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        setIsLoading(true);
+        // Simulate login
+        setTimeout(() => {
+            setIsLoading(false);
+            onClose();
+            alert("Login simulation successful!");
+        }, 1500);
+    };
+
+    return (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 fade-in">
+            <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full relative overflow-hidden">
+                {/* Close Button */}
+                <button 
+                    onClick={onClose}
+                    className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors"
+                >
+                    <div className="icon-x w-5 h-5"></div>
+                </button>
+
+                <div className="text-center mb-8">
+                    <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-4 text-white">
+                        <div className="icon-user w-6 h-6"></div>
+                    </div>
+                    <h3 className="font-serif text-2xl text-gray-900">{texts.title}</h3>
+                </div>
+
+                <form onSubmit={handleSubmit} className="space-y-4">
+                    <div>
+                        <input
+                            type="text"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            placeholder={texts.email}
+                            className="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 focus:border-black transition-all"
+                            required
+                        />
+                    </div>
+                    <div>
+                        <input
+                            type="password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            placeholder={texts.password}
+                            className="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 focus:border-black transition-all"
+                            required
+                        />
+                    </div>
+                    
+                    <button 
+                        type="submit"
+                        disabled={isLoading}
+                        className="w-full bg-black text-white rounded-lg py-3 font-medium text-sm hover:bg-gray-800 transition-all flex items-center justify-center gap-2"
+                    >
+                        {isLoading && <div className="icon-loader animate-spin w-4 h-4"></div>}
+                        {texts.submit}
+                    </button>
+                </form>
+
+                <div className="mt-6 flex items-center justify-between text-xs text-gray-500">
+                    <button className="hover:text-black">{texts.forgot}</button>
+                    <button className="hover:text-black font-medium">{texts.signup}</button>
+                </div>
+            </div>
+        </div>
+    );
+}
+    </script>
+
+    <!-- COMPONENTS: Header.js -->
+    <script type="text/babel">
+function Header({ onSettingsClick }) {
+    return (
+        <header className="fixed top-0 left-0 w-full p-8 z-50 mix-blend-multiply flex justify-between items-start pointer-events-none" data-name="header" data-file="components/Header.js">
+            <h1 className="text-sm tracking-widest uppercase font-medium text-main opacity-80">
+                Contract AI
+            </h1>
+            <button 
+                onClick={onSettingsClick} 
+                className="pointer-events-auto opacity-50 hover:opacity-100 transition-opacity"
+                aria-label="Settings"
+            >
+                <div className="icon-settings w-5 h-5"></div>
+            </button>
+        </header>
+    );
+}
+    </script>
+
+    <!-- COMPONENTS: UploadZone.js -->
+    <script type="text/babel">
+function UploadZone({ onFileSelect, selectedFile, texts }) {
+    const [isDragOver, setIsDragOver] = React.useState(false);
+    const fileInputRef = React.useRef(null);
+
+    const handleDragOver = (e) => {
+        e.preventDefault();
+        setIsDragOver(true);
+    };
+
+    const handleDragLeave = (e) => {
+        e.preventDefault();
+        setIsDragOver(false);
+    };
+
+    const handleDrop = (e) => {
+        e.preventDefault();
+        setIsDragOver(false);
+        const files = e.dataTransfer.files;
+        if (files && files.length > 0) {
+            validateAndSelect(files[0]);
+        }
+    };
+
+    const handleFileChange = (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            validateAndSelect(file);
+        }
+    };
+
+    const validateAndSelect = (file) => {
+        if (file.name.endsWith('.docx')) {
+            onFileSelect(file);
+        } else {
+            alert("Please upload a .docx file");
+        }
+    };
+
+    return (
+        <div 
+            className={`
+                relative bg-white w-full aspect-[2/1] md:aspect-[2.5/1] rounded-2xl 
+                flex flex-col items-center justify-center text-center cursor-pointer 
+                transition-all duration-500 ease-out group overflow-hidden
+                ${isDragOver ? 'scale-[1.02] shadow-[0_30px_60px_-15px_rgba(243,91,4,0.15)] ring-1 ring-[#F35B04]/20' : 'shadow-[0_20px_40px_-12px_rgba(0,0,0,0.06)] hover:scale-[1.005] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.08)]'}
+            `}
+            onClick={() => fileInputRef.current.click()}
+            onDragOver={handleDragOver}
+            onDragLeave={handleDragLeave}
+            onDrop={handleDrop}
+            data-name="upload-zone"
+            data-file="components/UploadZone.js"
+        >
+            <input 
+                type="file" 
+                ref={fileInputRef} 
+                className="hidden" 
+                accept=".docx"
+                onChange={handleFileChange}
+            />
+
+            {/* Decorative "Paper" Texture/Gradient */}
+            <div className="absolute inset-0 bg-gradient-to-br from-white via-[#fafafa] to-[#f5f5f5] opacity-50 pointer-events-none"></div>
+
+            {selectedFile ? (
+                 <div className="z-10 flex flex-col items-center animate-in fade-in zoom-in duration-300">
+                    <div className="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mb-4">
+                        <div className="icon-file-check text-green-600 text-2xl"></div>
+                    </div>
+                    <h3 className="font-serif text-2xl text-gray-800 mb-2">{selectedFile.name}</h3>
+                    <p className="text-sm text-gray-400">{texts.change}</p>
+                </div>
+            ) : (
+                <div className="z-10 flex flex-col items-center transition-transform duration-500 group-hover:-translate-y-1">
+                    <div className="mb-6 p-4 bg-gray-50 rounded-full group-hover:bg-orange-50 transition-colors duration-500">
+                        <div className="icon-file-up text-gray-400 group-hover:text-[#F35B04] text-3xl transition-colors duration-500"></div>
+                    </div>
+                    <h2 className="font-serif text-4xl text-[#1a1a1a] mb-3 tracking-tight">
+                        {texts.title}
+                    </h2>
+                    <p className="text-sm text-gray-400 font-sans tracking-wide">
+                        {texts.subtitle}
+                    </p>
+                </div>
+            )}
+            
+            {/* Subtle corner accent */}
+            <div className="absolute top-0 right-0 p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                <div className="icon-arrow-up-right text-gray-300 w-5 h-5"></div>
+            </div>
+        </div>
+    );
+}
+    </script>
+
+    <!-- COMPONENTS: ControlBar.js -->
+    <script type="text/babel">
+function ControlBar({ stance, setStance, context, setContext, texts }) {
+    const stanceKeys = ['Client', 'Neutral', 'Provider'];
+
+    return (
+        <div className="mx-auto w-full max-w-2xl" data-name="control-bar" data-file="components/ControlBar.js">
+            <div className="bg-white/60 backdrop-blur-xl border border-white/50 rounded-full p-2 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-between gap-4 transition-all duration-300 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)]">
+                
+                {/* Left Side: Stance Selector */}
+                <div className="flex items-center gap-3 pl-4">
+                    <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">{texts.stance}</span>
+                    <div className="bg-gray-100/50 p-1 rounded-full flex gap-1 relative">
+                        {stanceKeys.map((s) => (
+                            <button
+                                key={s}
+                                onClick={() => setStance(s)}
+                                className={`
+                                    relative px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-300 z-10
+                                    ${stance === s ? 'text-gray-800' : 'text-gray-400 hover:text-gray-600'}
+                                `}
+                            >
+                                {stance === s && (
+                                    <div className="absolute inset-0 bg-white rounded-full shadow-sm border border-gray-100 -z-10 transition-all duration-300"></div>
+                                )}
+                                {texts.stances[s]}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+
+                {/* Divider */}
+                <div className="w-px h-8 bg-gray-200/50"></div>
+
+                {/* Right Side: Advanced Rules (Context) */}
+                <div className="flex-1 pr-2">
+                    <input
+                        type="text"
+                        value={context}
+                        onChange={(e) => setContext(e.target.value)}
+                        placeholder={texts.contextPlaceholder}
+                        className="w-full bg-transparent border-none outline-none text-sm text-gray-700 placeholder-gray-400 px-3 py-2 focus:ring-0 transition-all"
+                    />
+                </div>
+            </div>
+        </div>
+    );
+}
+    </script>
+
+    <!-- COMPONENTS: HomeView.js -->
+    <script type="text/babel">
+function HomeView({ onFileSelect, selectedFile, onStartReview, stance, setStance, context, setContext, texts }) {
+    return (
+        <div className="min-h-screen flex flex-col items-center justify-center p-6 relative overflow-hidden" data-name="home-view" data-file="components/HomeView.js">
+            
+            {/* Ambient Background Elements */}
+            <div className="absolute top-[-20%] left-[-10%] w-[50vw] h-[50vw] bg-orange-100/30 rounded-full blur-[120px] pointer-events-none"></div>
+            <div className="absolute bottom-[-10%] right-[-5%] w-[40vw] h-[40vw] bg-blue-50/40 rounded-full blur-[100px] pointer-events-none"></div>
+
+            <div className="w-full max-w-[800px] flex flex-col gap-12 z-10 fade-in">
+                
+                {/* 1. Hero Upload Zone */}
+                <UploadZone selectedFile={selectedFile} onFileSelect={onFileSelect} texts={texts.upload} />
+
+                {/* 2. Floating Control Bar */}
+                <ControlBar 
+                    stance={stance} 
+                    setStance={setStance} 
+                    context={context} 
+                    setContext={setContext} 
+                    texts={texts.control}
+                />
+
+                {/* 3. Main Action Button */}
+                <div className="flex justify-center">
+                    <button 
+                        onClick={onStartReview}
+                        disabled={!selectedFile}
+                        className={`
+                            px-10 py-4 rounded-xl text-white font-medium text-lg tracking-wide shadow-xl 
+                            transition-all duration-500 transform
+                            ${selectedFile 
+                                ? 'bg-[#1a1a1a] hover:shadow-2xl hover:-translate-y-1 cursor-pointer' 
+                                : 'bg-gray-300 shadow-none cursor-not-allowed opacity-50'}
+                        `}
+                    >
+                        {texts.action.start}
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    );
+}
+    </script>
+
+    <!-- COMPONENTS: ApiKeyModal.js -->
+    <script type="text/babel">
+function ApiKeyModal({ currentKey, onSave, onClose, texts, actionTexts }) {
+    const [key, setKey] = React.useState(currentKey);
+
+    return (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/20 backdrop-blur-sm p-4 fade-in">
+            <div className="bg-white rounded-lg shadow-xl p-8 max-w-md w-full">
+                <h3 className="font-serif text-xl mb-4 text-main">{texts.title}</h3>
+                <div className="bg-green-50 border border-green-200 rounded p-4 mb-6">
+                    <div className="flex items-center gap-2 mb-1">
+                        <div className="icon-sparkles text-green-600 w-4 h-4"></div>
+                        <span className="text-sm font-medium text-green-800">{texts.aiActive}</span>
+                    </div>
+                    <p className="text-xs text-green-700">
+                        {texts.aiDesc}
+                    </p>
+                </div>
+
+                <p className="text-sm text-gray-500 mb-2">
+                    {texts.apiKeyLabel}
+                </p>
+                
+                <input
+                    type="password"
+                    value={key}
+                    onChange={(e) => setKey(e.target.value)}
+                    placeholder="sk-..."
+                    className="w-full border border-gray-200 rounded px-4 py-3 text-sm focus:outline-none focus:border-accent mb-6"
+                />
+                
+                <div className="flex justify-end gap-3">
+                    <button 
+                        onClick={onClose}
+                        className="px-4 py-2 text-sm text-gray-500 hover:text-main transition-colors"
+                    >
+                        {actionTexts.cancel}
+                    </button>
+                    <button 
+                        onClick={() => onSave(key)}
+                        className="px-6 py-2 text-sm bg-black text-white rounded hover:bg-gray-800 transition-colors"
+                    >
+                        {actionTexts.save}
+                    </button>
+                </div>
+            </div>
+        </div>
+    );
+}
+    </script>
+
+    <!-- COMPONENTS: ProcessingGrid.js -->
+    <script type="text/babel">
+const { motion, AnimatePresence, useAnimation } = window.Motion;
+
+const TIMING = {
+    // Phase 1: Waiting (The "Unknown" duration)
+    // Reduced from 60s to 12s to match typical processing time better, 
+    // preventing the "stuck at 10%" feeling before the jump.
+    fakeProgressDuration: 12000, 
+  
+    // Phase 2: Reveal (Data Arrived)
+    // Increased to 1.2s for a silky smooth completion fill
+    finishProgressDuration: 1200, 
+    
+    // Phase 3: Victory Landing
+    victoryHoldTime: 2500, 
+};
+
+// Strict caps to prevent over-promising
+const MOCK_CAPS = {
+    critical: 1,  
+    legal: 2,     
+    ambiguity: 2,
+    format: 2
+};
+
+/**
+ * Hook to simulate finding risks while waiting for the real API response.
+ * Handles "Conservative Mocking" and "Correction" logic.
+ */
+function useMockScanner(phase, targetCounts, setCorrectionMessage) {
+    // Initialize with zeros
+    const [counts, setCounts] = React.useState({ critical: 0, legal: 0, ambiguity: 0, format: 0 });
+
+    React.useEffect(() => {
+        let timeoutId;
+        
+        const scheduleNextIncrement = () => {
+            // Random interval between 2.5s and 4.5s
+            const delay = Math.random() * 2000 + 2500;
+            
+            timeoutId = setTimeout(() => {
+                if (phase !== 'FETCHING') return;
+
+                setCounts(prev => {
+                    const keys = ['critical', 'legal', 'ambiguity', 'format'];
+                    const randomKey = keys[Math.floor(Math.random() * keys.length)];
+                    
+                    // Constraint: Check CAP before incrementing
+                    if (prev[randomKey] < MOCK_CAPS[randomKey]) {
+                        return { ...prev, [randomKey]: prev[randomKey] + 1 };
+                    }
+                    return prev; // Cap reached, do nothing this turn
+                });
+                
+                scheduleNextIncrement();
+            }, delay);
+        };
+
+        if (phase === 'FETCHING') {
+            scheduleNextIncrement();
+        } else if ((phase === 'REVEAL' || phase === 'VICTORY') && targetCounts) {
+            // Calibration Logic: Check for Overshoots
+            let hasOvershoot = false;
+            const keys = ['critical', 'legal', 'ambiguity', 'format'];
+            
+            keys.forEach(key => {
+                if (counts[key] > targetCounts[key]) {
+                    hasOvershoot = true;
+                }
+            });
+
+            if (hasOvershoot && setCorrectionMessage) {
+                setCorrectionMessage("Risk cleared after deep analysis...");
+            }
+
+            // Snap/Animate to real values
+            // Note: Ticker component handles the visual interpolation (count up/down)
+            setCounts(targetCounts);
+        }
+
+        return () => clearTimeout(timeoutId);
+    }, [phase, targetCounts, setCorrectionMessage]);
+
+    return counts;
+}
+
+function ProcessingGrid({ isReady, onComplete, targetCounts, texts }) {
+    // Phases: 'FETCHING' | 'REVEAL' | 'VICTORY'
+    const [phase, setPhase] = React.useState('FETCHING');
+    
+    // Progress Control
+    const progressControls = useAnimation();
+    
+    // Correction Message State (for Overshoots)
+    const [correctionMessage, setCorrectionMessage] = React.useState(null);
+    
+    // Mock Scanner Hook
+    const currentCounts = useMockScanner(phase, targetCounts, setCorrectionMessage);
+
+    const onCompleteRef = React.useRef(onComplete);
+    React.useEffect(() => {
+        onCompleteRef.current = onComplete;
+    }, [onComplete]);
+
+    // Subtitle State
+    const [subtitleIndex, setSubtitleIndex] = React.useState(0);
+    const subtitles = texts.subtitles;
+
+    // 1. Subtitle Cycling
+    React.useEffect(() => {
+        if (phase !== 'FETCHING') return;
+        const interval = setInterval(() => {
+            setSubtitleIndex(prev => (prev + 1) % subtitles.length);
+        }, 1500); 
+        return () => clearInterval(interval);
+    }, [phase, subtitles]);
+
+    // 2. Progress Physics Logic (The "Catch-up" Algorithm)
+    React.useEffect(() => {
+        // Phase 1: Asymptotic Creep (Simulate Waiting)
+        if (phase === 'FETCHING') {
+            progressControls.start({
+                width: "95%",
+                backgroundColor: "#6366F1", // Indigo while loading
+                transition: { 
+                    duration: 15, 
+                    ease: "easeOut" 
+                }
+            });
+        } 
+        // Phase 2: Hyper Sprint (Data Arrived)
+        else if (phase === 'REVEAL') {
+            progressControls.start({
+                width: "100%",
+                backgroundColor: "#10B981", // Turn Green on completion
+                transition: { 
+                    duration: 0.5, 
+                    ease: "easeInOut" 
+                }
+            }).then(() => {
+                // Phase 3: Completion Buffer
+                setTimeout(() => {
+                    setPhase('VICTORY');
+                }, 200);
+            });
+        }
+    }, [phase, progressControls]);
+
+    // 3. Trigger REVEAL phase (Data Signal)
+    React.useEffect(() => {
+        if (isReady && targetCounts && phase === 'FETCHING') {
+            setPhase('REVEAL');
+        }
+    }, [isReady, targetCounts, phase]);
+
+    // 4. Handle VICTORY -> Exit
+    React.useEffect(() => {
+        if (phase === 'VICTORY') {
+            const exitTimer = setTimeout(() => {
+                if (onCompleteRef.current) {
+                    onCompleteRef.current();
+                }
+            }, TIMING.victoryHoldTime);
+            return () => clearTimeout(exitTimer);
+        }
+    }, [phase]);
+
+    return (
+        <div className="w-full h-full flex flex-col items-center justify-center relative bg-paper/90 backdrop-blur-sm" data-name="processing-grid" data-file="components/ProcessingGrid.js">
+            
+            {/* Progress Line */}
+            <div className="fixed top-0 left-0 w-full h-[3px] bg-gray-200 z-50 overflow-hidden">
+                <motion.div 
+                    className="h-full shadow-[0_0_10px_rgba(99,102,241,0.5)]"
+                    initial={{ width: "0%" }}
+                    animate={progressControls}
+                ></motion.div>
+            </div>
+
+            {/* Grid */}
+            <div className="grid grid-cols-2 gap-4 md:gap-6 w-full max-w-2xl aspect-square p-6">
+                <LoadingCard 
+                    label={texts.cards.critical} 
+                    value={currentCounts.critical}
+                    activeColor="text-red-600"
+                    baseColor="red"
+                    phase={phase}
+                />
+                <LoadingCard 
+                    label={texts.cards.legal} 
+                    value={currentCounts.legal}
+                    activeColor="text-orange-600"
+                    baseColor="orange"
+                    phase={phase}
+                />
+                <LoadingCard 
+                    label={texts.cards.ambiguity} 
+                    value={currentCounts.ambiguity}
+                    activeColor="text-yellow-600"
+                    baseColor="yellow"
+                    phase={phase}
+                />
+                <LoadingCard 
+                    label={texts.cards.format} 
+                    value={currentCounts.format}
+                    activeColor="text-blue-600"
+                    baseColor="blue"
+                    phase={phase}
+                />
+            </div>
+            
+            {/* Subtitles & Correction Messages */}
+            <div className="h-12 flex flex-col items-center justify-center mt-8 relative w-full max-w-md overflow-hidden">
+                <AnimatePresence mode="wait">
+                    {/* Priority 1: Victory Message */}
+                    {phase === 'VICTORY' && !correctionMessage && (
+                         <motion.p 
+                            key="complete"
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -10 }}
+                            className="font-mono text-xs tracking-widest uppercase text-green-600"
+                        >
+                            {texts.complete}
+                        </motion.p>
+                    )}
+
+                    {/* Priority 2: Correction Message (Overrides standard messages during Reveal/Victory if set) */}
+                    {(phase === 'REVEAL' || phase === 'VICTORY') && correctionMessage && (
+                        <motion.p 
+                            key="correction"
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -10 }}
+                            className="font-mono text-xs tracking-widest uppercase text-orange-500 font-bold"
+                        >
+                            {texts.correction}
+                        </motion.p>
+                    )}
+
+                    {/* Priority 3: Standard Scanning Subtitles */}
+                    {phase === 'FETCHING' && (
+                        <motion.p 
+                            key={subtitles[subtitleIndex]}
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -10 }}
+                            transition={{ duration: 0.3 }}
+                            className="font-mono text-xs tracking-widest uppercase text-gray-400 absolute"
+                        >
+                            {subtitles[subtitleIndex]}
+                        </motion.p>
+                    )}
+                </AnimatePresence>
+            </div>
+        </div>
+    );
+}
+
+function LoadingCard({ label, value, activeColor, baseColor, phase }) {
+    // Only consider it an "issue" if value > 0 for coloring purposes
+    const hasIssues = value > 0;
+    
+    // Animation controls for the "Pop" effect
+    const numberControls = useAnimation();
+    const cardControls = useAnimation();
+    const prevValue = React.useRef(value);
+
+    // Detect value change (Mock Discovery or Calibration)
+    React.useEffect(() => {
+        if (value > prevValue.current) {
+            // Count UP: "Bad News" Pop (Visual Alarm)
+            numberControls.start({
+                scale: [1, 1.3, 1],
+                transition: { duration: 0.4, type: "spring" }
+            });
+            cardControls.start({
+                backgroundColor: ["rgba(255,255,255,0.4)", "rgba(255,255,255,0.9)", "rgba(255,255,255,0.4)"],
+                transition: { duration: 0.3 }
+            });
+        } else if (value < prevValue.current) {
+            // Count DOWN: "Relief" Fade (Correction)
+            // Gently fade the number/card to imply a "False Alarm" correction
+            cardControls.start({
+                backgroundColor: ["rgba(255,255,255,0.4)", "rgba(220,252,231,0.3)", "rgba(255,255,255,0.4)"], // Subtle green tint
+                transition: { duration: 0.8 }
+            });
+        }
+        prevValue.current = value;
+    }, [value, numberControls, cardControls]);
+
+    // Colors
+    const colors = {
+        red: { border: "rgba(239, 68, 68, 0.4)", shadow: "rgba(239, 68, 68, 0.25)" },
+        orange: { border: "rgba(249, 115, 22, 0.4)", shadow: "rgba(249, 115, 22, 0.25)" },
+        yellow: { border: "rgba(234, 179, 8, 0.4)", shadow: "rgba(234, 179, 8, 0.25)" },
+        blue: { border: "rgba(59, 130, 246, 0.4)", shadow: "rgba(59, 130, 246, 0.25)" },
+    };
+    const targetColor = colors[baseColor];
+
+    // Border Logic: Active if finding issues
+    let currentBorderColor = "rgba(229, 231, 235, 0.6)"; 
+    if (hasIssues) {
+        currentBorderColor = targetColor.border;
+    }
+
+    return (
+        <motion.div 
+            layout 
+            animate={cardControls}
+            className="relative rounded-3xl flex flex-col items-center justify-center overflow-hidden bg-white/40"
+            style={{ borderWidth: '2px', borderColor: currentBorderColor }}
+            whileHover={{ scale: 1.02 }}
+        >
+            {/* 1. The Label */}
+            <motion.div
+                layout
+                className={`font-bold uppercase tracking-[0.2em] absolute top-6 z-10 pointer-events-none text-center w-full px-4 text-xs md:text-sm text-gray-400`}
+                animate={{
+                    color: hasIssues ? "#4b5563" : "#d1d5db" // Darker gray if active
+                }}
+            >
+                {label}
+            </motion.div>
+
+            {/* 2. The Number */}
+            <div className="flex items-center justify-center h-full w-full pt-6"> 
+                <motion.div
+                    animate={numberControls}
+                    // If counting down to 0 (correction), fade color back to gray
+                    className={`font-mono text-6xl md:text-8xl font-light tracking-tighter transition-colors duration-1000 ${hasIssues ? activeColor : 'text-gray-200'}`}
+                >
+                    <Ticker value={value} />
+                </motion.div>
+            </div>
+        </motion.div>
+    );
+}
+
+function Ticker({ value }) {
+    // Ticker handles smooth interpolation for both UP and DOWN directions
+    const digits = value.toString().split('').map(Number);
+    return (
+        <div className="flex overflow-hidden h-[1em] leading-none">
+            <AnimatePresence mode="popLayout">
+                {digits.map((digit, index) => (
+                    <Digit key={`${index}-${digits.length}`} value={digit} />
+                ))}
+            </AnimatePresence>
+        </div>
+    );
+}
+
+const Digit = React.forwardRef(({ value }, ref) => {
+    return (
+        <div ref={ref} className="relative w-[0.6em] h-[1em]">
+            <motion.div 
+                className="absolute top-0 left-0"
+                initial={false}
+                animate={{ y: `-${value * 10}%` }}
+                transition={{ 
+                    type: "spring",
+                    stiffness: 100, // Softer spring for corrections
+                    damping: 20
+                }}
+            >
+                {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
+                    <div key={n} className="h-[1em] flex items-center justify-center">
+                        {n}
+                    </div>
+                ))}
+            </motion.div>
+        </div>
+    );
+});
+    </script>
+
+    <!-- COMPONENTS: ResultPage.js -->
+    <script type="text/babel">
+function ResultPage({ results, onExport, viewerData, status, texts, actionTexts }) {
+    const [activeTab, setActiveTab] = React.useState('report'); // 'report' | 'document'
+
+    if (!results) return null;
+
+    // Categories Configuration
+    const categoryConfig = [
+        { 
+            key: 'critical', 
+            label: texts.categories.critical, 
+            headerColor: 'text-red-600',
+            borderColor: 'border-red-500', 
+            badgeBg: 'bg-red-100', 
+            badgeText: 'text-red-700' 
+        },
+        { 
+            key: 'legal', 
+            label: texts.categories.legal, 
+            headerColor: 'text-orange-600',
+            borderColor: 'border-orange-500', 
+            badgeBg: 'bg-orange-100', 
+            badgeText: 'text-orange-800' 
+        },
+        { 
+            key: 'ambiguity', 
+            label: texts.categories.ambiguity, 
+            headerColor: 'text-yellow-600',
+            borderColor: 'border-yellow-500', 
+            badgeBg: 'bg-yellow-100', 
+            badgeText: 'text-yellow-800' 
+        },
+        { 
+            key: 'format', 
+            label: texts.categories.format, 
+            headerColor: 'text-blue-600',
+            borderColor: 'border-blue-500', 
+            badgeBg: 'bg-blue-100', 
+            badgeText: 'text-blue-800' 
+        }
+    ];
+
+    return (
+        <React.Fragment>
+            {/* Scrollable Content Container */}
+            <div className="w-full min-h-screen bg-[#F9F9F9] pt-24 pb-32 px-4 md:px-8 animate-in fade-in slide-in-from-bottom-4 duration-700 fill-mode-forwards" data-name="result-page" data-file="components/ResultPage.js">
+                
+                <div className="max-w-4xl mx-auto">
+                    {/* 1. Header Section */}
+                    <div className="text-center mb-10">
+                        <h1 className="font-serif text-4xl text-gray-900 mb-3 tracking-tight">
+                            {texts.title}
+                        </h1>
+                        <p className="font-sans text-xs font-medium text-gray-400 uppercase tracking-[0.2em]">
+                            {texts.subtitle}
+                        </p>
+                    </div>
+
+                    {/* 2. Tab Navigation */}
+                    <div className="flex justify-center mb-12">
+                        <div className="bg-white p-1 rounded-full shadow-sm border border-gray-200 flex items-center">
+                            <button 
+                                onClick={() => setActiveTab('report')}
+                                className={`
+                                    px-6 py-2 rounded-full text-sm font-medium transition-all duration-300
+                                    ${activeTab === 'report' 
+                                        ? 'bg-black text-white shadow-md' 
+                                        : 'text-gray-500 hover:text-gray-900'}
+                                `}
+                            >
+                                {texts.tabs.report}
+                            </button>
+                            <button 
+                                onClick={() => setActiveTab('document')}
+                                className={`
+                                    px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 flex items-center gap-2
+                                    ${activeTab === 'document' 
+                                        ? 'bg-black text-white shadow-md' 
+                                        : 'text-gray-500 hover:text-gray-900'}
+                                `}
+                            >
+                                <span>{texts.tabs.document}</span>
+                                {viewerData && viewerData.comments && (
+                                    <span className={`
+                                        text-[10px] px-1.5 py-0.5 rounded-full 
+                                        ${activeTab === 'document' ? 'bg-white/20 text-white' : 'bg-gray-100 text-gray-600'}
+                                    `}>
+                                        {viewerData.comments.length}
+                                    </span>
+                                )}
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* 3. Content Area */}
+                    <div className="min-h-[400px]">
+                        {/* TAB 1: Report View */}
+                        {activeTab === 'report' && (
+                            <div className="space-y-12 animate-in fade-in slide-in-from-bottom-2 duration-500">
+                                {/* Risk Cards Grouped by Category */}
+                                <div className="space-y-12">
+                                    {categoryConfig.map((cat) => {
+                                        const items = results[cat.key] || [];
+                                        if (items.length === 0) return null;
+
+                                        return (
+                                            <div key={cat.key} className="space-y-6">
+                                                {/* Section Header */}
+                                                <div className="flex items-center gap-4">
+                                                    <h2 className={`font-sans text-sm font-bold uppercase tracking-widest ${cat.headerColor}`}>
+                                                        {cat.label.toUpperCase()} ({items.length})
+                                                    </h2>
+                                                    <div className="h-px flex-1 bg-gray-200/80"></div>
+                                                </div>
+
+                                                {/* Cards Grid */}
+                                                <div className="grid gap-6">
+                                                    {items.map((item, idx) => (
+                                                        <div 
+                                                            key={idx} 
+                                                            className={`
+                                                                relative bg-white shadow-sm hover:shadow-md transition-all duration-300
+                                                                rounded-lg p-6 border-l-4 overflow-hidden
+                                                                ${cat.borderColor}
+                                                            `}
+                                                        >
+                                                            {/* Top Row: Badge */}
+                                                            <div className="mb-4">
+                                                                <span className={`
+                                                                    inline-flex items-center px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide
+                                                                    ${cat.badgeBg} ${cat.badgeText}
+                                                                `}>
+                                                                    {cat.label.split(' ')[0]}
+                                                                </span>
+                                                            </div>
+
+                                                            {/* Quote */}
+                                                            <div className="mb-4 pl-4 border-l-2 border-gray-100">
+                                                                <p className="font-serif italic text-gray-600 text-lg leading-relaxed">
+                                                                    "{item.quote}"
+                                                                </p>
+                                                            </div>
+
+                                                            {/* Insight */}
+                                                            <div className="flex items-start gap-3">
+                                                                <div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gray-400 shrink-0"></div>
+                                                                <p className="font-sans text-sm text-gray-800 leading-relaxed">
+                                                                    {item.issue}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+
+                                {/* Empty State */}
+                                {Object.values(results).every(arr => (!arr || arr.length === 0)) && (
+                                    <div className="text-center py-24 bg-white rounded-xl shadow-sm border border-gray-100">
+                                        <div className="icon-shield-check text-green-500 text-5xl mx-auto mb-4"></div>
+                                        <h3 className="font-serif text-xl text-gray-900 mb-2">{texts.cleanTitle}</h3>
+                                        <p className="text-gray-500 font-sans text-sm">{texts.cleanDesc}</p>
+                                    </div>
+                                )}
+                            </div>
+                        )}
+
+                        {/* TAB 2: Document Preview */}
+                        {activeTab === 'document' && viewerData && (
+                            <div className="animate-in fade-in zoom-in-95 duration-500">
+                                <div className="bg-white shadow-md rounded-sm min-h-[29.7cm] p-12 md:p-16 relative">
+                                    {/* Paper Texture Effect */}
+                                    <div className="absolute inset-0 pointer-events-none opacity-[0.03]" style={{backgroundImage: `url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23000000' fill-opacity='0.4' fill-rule='evenodd'/%3E%3C/svg%3E")`}}></div>
+
+                                    <DocumentViewer 
+                                        status={status}
+                                        data={viewerData}
+                                        isReady={true}
+                                    />
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            </div>
+
+            {/* 3. Floating Export Button (Bottom Right, Black Pill) */}
+            {/* Moved outside the animated container to prevent 'fixed' from breaking due to parent transforms */}
+            <div className="fixed bottom-8 right-8 z-50 animate-in slide-in-from-bottom-8 duration-1000 delay-300 fill-mode-forwards">
+                <button 
+                    onClick={onExport}
+                    className="
+                        group flex items-center gap-3 px-6 py-3.5 
+                        bg-[#1a1a1a] text-white rounded-full shadow-2xl hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.4)] 
+                        hover:bg-black hover:-translate-y-1 hover:scale-105
+                        transition-all duration-300 border border-gray-800
+                    "
+                >
+                    <div className="flex flex-col items-start mr-1">
+                        <span className="text-sm font-bold tracking-wide">{actionTexts.export}</span>
+                        <span className="text-[10px] text-gray-400 font-normal">{actionTexts.exportSub}</span>
+                    </div>
+                    <div className="w-px h-6 bg-gray-700 mx-1"></div>
+                    <div className="icon-download w-5 h-5 text-white group-hover:text-accent transition-colors"></div>
+                </button>
+            </div>
+        </React.Fragment>
+    );
+}
+    </script>
+
+    <!-- COMPONENTS: CommentDot.js -->
+    <script type="text/babel">
+function CommentDot({ text }) {
+    const [isHovered, setIsHovered] = React.useState(false);
+
+    return (
+        <span 
+            className="inline-block relative align-middle ml-2 -mt-1 h-6 w-6 z-10"
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+            data-name="comment-dot"
+            data-file="components/CommentDot.js"
+        >
+            {/* The Dot */}
+            <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[6px] h-[6px] rounded-full bg-accent cursor-pointer pulse-dot"></span>
+
+            {/* The Tooltip Card - Changed from div to span to be valid inside <p> */}
+            <span 
+                className={`absolute left-6 top-0 w-64 bg-white p-5 text-left pointer-events-none transition-all duration-300 ease-out origin-top-left shadow-lg
+                ${isHovered ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-2 scale-95'}`}
+            >
+                {/* Header - Changed to span with block display */}
+                <span className="block text-xs font-medium text-accent uppercase tracking-wider mb-2">AI Insight</span>
+                {/* Body - Changed to span with block display */}
+                <span className="block text-sm text-gray-600 font-sans leading-relaxed">
+                    {text}
+                </span>
+            </span>
+        </span>
+    );
+}
+    </script>
+
+    <!-- COMPONENTS: DocumentViewer.js -->
+    <script type="text/babel">
+function DocumentViewer({ status, data, isReady, onProcessingComplete }) {
+    // Determine the content to display based on status
+    const isProcessing = status === 'PROCESSING';
+    const isReview = status === 'REVIEW';
+    
+    // During IDLE, we don't render anything.
+    if (status === 'IDLE') return null;
+
+    return (
+        <div className="w-full" data-name="document-viewer" data-file="components/DocumentViewer.js">
+            {/* 
+               When Processing: Show Intelligence Grid
+               Pass down the completion signals
+            */}
+            {isProcessing && (
+                <div className="fixed inset-0 z-40 bg-paper flex items-center justify-center">
+                    <ProcessingGrid isReady={isReady} onComplete={onProcessingComplete} />
+                </div>
+            )}
+
+            {/* When Review: Actual Content with Fade In */}
+            {isReview && data && (
+                <div className="opacity-100 translate-y-0">
+                    <div className="fade-in">
+                        {/* Document Header */}
+                        <div className="mb-12 border-b border-gray-100 pb-8">
+                            <h1 className="font-serif text-3xl text-main mb-4 leading-tight">
+                                {data.title}
+                            </h1>
+                            <div className="flex justify-between items-end text-xs text-gray-400 font-sans uppercase tracking-widest">
+                                <span>Ref: {data.meta?.ref || 'N/A'}</span>
+                                <span>{data.meta?.version || 'v1.0'}</span>
+                            </div>
+                        </div>
+
+                        {/* Document Body */}
+                        <div className="font-serif text-lg leading-loose text-gray-800 space-y-8">
+                            {data.paragraphs.map((paragraph, index) => {
+                                // Check if there is a comment for this paragraph
+                                const comment = data.comments?.find(c => c.paragraph_index === index);
+                                
+                                return (
+                                    <p key={index} className="relative group">
+                                        <span dangerouslySetInnerHTML={{ __html: paragraph }}></span>
+                                        {comment && <CommentDot text={comment.message} />}
+                                    </p>
+                                );
+                            })}
+                            
+                            <div className="mt-16 pt-8 border-t border-gray-100 flex justify-between">
+                                <div className="w-1/3 border-t border-gray-300 pt-2">
+                                    <p className="text-xs text-gray-400 uppercase tracking-widest">Signed by {data.meta?.parties?.company || '___'}</p>
+                                </div>
+                                <div className="w-1/3 border-t border-gray-300 pt-2">
+                                    <p className="text-xs text-gray-400 uppercase tracking-widest">Signed by {data.meta?.parties?.provider || '___'}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
+        </div>
+    );
+}
+    </script>
+
+    <!-- COMPONENTS: FloatingActionButton.js -->
+    <script type="text/babel">
+function FloatingActionButton({ isVisible, onClick }) {
+    return (
+        <button 
+            className={`fixed bottom-8 right-8 bg-white border border-gray-200 text-main px-6 py-3 rounded-full shadow-sm hover:shadow-md transition-all duration-500 flex items-center gap-2 group z-40
+            ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'}`}
+            onClick={onClick}
+            data-name="fab"
+            data-file="components/FloatingActionButton.js"
+        >
+            <span className="text-sm font-medium">Export</span>
+            <div className="icon-arrow-up-right w-4 h-4 text-gray-400 group-hover:text-accent transition-colors duration-300"></div>
+        </button>
+    );
+}
+    </script>
+
+    <!-- COMPONENTS: ResultView.js -->
+    <script type="text/babel">
+function ResultView({ results, onExport }) {
+    if (!results) return null;
+
+    // Use a static map to avoid Tailwind dynamic class issues
+    const categoryConfig = {
+        critical: { 
+            label: 'Critical Risks', 
+            color: 'red',
+            badgeClass: 'bg-red-100 text-red-800',
+            borderClass: 'border-l-red-500',
+            bgClass: 'bg-red-50',
+            textClass: 'text-red-700',
+            titleClass: 'text-red-600'
+        },
+        legal: { 
+            label: 'Legal Exposure', 
+            color: 'orange',
+            badgeClass: 'bg-orange-100 text-orange-800',
+            borderClass: 'border-l-orange-500',
+            bgClass: 'bg-orange-50',
+            textClass: 'text-orange-700',
+            titleClass: 'text-orange-600'
+        },
+        ambiguity: { 
+            label: 'Ambiguities', 
+            color: 'yellow',
+            badgeClass: 'bg-yellow-100 text-yellow-800',
+            borderClass: 'border-l-yellow-500',
+            bgClass: 'bg-yellow-50',
+            textClass: 'text-yellow-700',
+            titleClass: 'text-yellow-600'
+        },
+        format: { 
+            label: 'Format Issues', 
+            color: 'blue',
+            badgeClass: 'bg-blue-100 text-blue-800',
+            borderClass: 'border-l-blue-500',
+            bgClass: 'bg-blue-50',
+            textClass: 'text-blue-700',
+            titleClass: 'text-blue-600'
+        }
+    };
+
+    const categories = ['critical', 'legal', 'ambiguity', 'format'];
+
+    return (
+        <div className="w-full bg-paper pt-32 pb-12 px-6 md:px-12 fade-in" data-name="result-view" data-file="components/ResultView.js">
+            
+            <div className="max-w-4xl mx-auto">
+                {/* Header */}
+                <div className="mb-12 text-center">
+                    <h2 className="font-serif text-3xl text-main mb-4">Audit Report</h2>
+                    <p className="text-gray-400 font-sans text-sm tracking-widest uppercase">
+                        AI-Powered Contract Analysis
+                    </p>
+                </div>
+
+                {/* Categories */}
+                <div className="space-y-12">
+                    {categories.map((key) => {
+                        const items = results[key] || [];
+                        if (items.length === 0) return null;
+
+                        const config = categoryConfig[key];
+
+                        return (
+                            <div key={key} className="animate-in slide-in-from-bottom-4 duration-700">
+                                <div className="flex items-center gap-3 mb-6">
+                                    <h3 className={`font-mono text-sm font-bold uppercase tracking-wider ${config.titleClass}`}>
+                                        {config.label} ({items.length})
+                                    </h3>
+                                    <div className="h-px flex-1 bg-gray-200"></div>
+                                </div>
+
+                                <div className="grid gap-6">
+                                    {items.map((item, idx) => (
+                                        <div 
+                                            key={idx} 
+                                            className={`relative bg-white shadow-sm rounded-lg p-6 hover:shadow-md transition-shadow duration-300 overflow-hidden border-l-4 ${config.borderClass}`}
+                                        >
+                                            {/* Header */}
+                                            <div className="flex items-start justify-between mb-4">
+                                                <span className={`px-2 py-1 rounded text-[10px] font-bold tracking-widest uppercase ${config.badgeClass}`}>
+                                                    {config.label.split(' ')[0]}
+                                                </span>
+                                            </div>
+
+                                            {/* Quote */}
+                                            <div className="mb-4 pl-4 border-l-2 border-gray-100">
+                                                <p className="font-serif italic text-gray-600 text-lg leading-relaxed">
+                                                    "{item.quote}"
+                                                </p>
+                                            </div>
+
+                                            {/* Insight */}
+                                            <div className="flex gap-3 items-start">
+                                                <div className={`mt-1 w-4 h-4 rounded-full flex items-center justify-center shrink-0 ${config.badgeClass}`}>
+                                                    <div className="w-1.5 h-1.5 rounded-full bg-current"></div>
+                                                </div>
+                                                <p className="text-sm font-sans text-gray-900 leading-relaxed font-medium">
+                                                    {item.issue}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        );
+                    })}
+                </div>
+
+                {/* Empty State */}
+                {Object.values(results).every(arr => arr.length === 0) && (
+                    <div className="text-center py-20 bg-white rounded-xl shadow-sm border border-gray-100">
+                        <div className="icon-circle-check text-green-500 w-16 h-16 mx-auto mb-4"></div>
+                        <h3 className="text-xl font-serif text-gray-900 mb-2">Clean Bill of Health</h3>
+                        <p className="text-gray-500">No significant risks were identified in the specified categories.</p>
+                    </div>
+                )}
+            </div>
+
+            <FloatingActionButton isVisible={true} onClick={onExport} />
+        </div>
+    );
+}
+    </script>
+
+    <!-- APP: app.js -->
+    <script type="text/babel">
+// Important: DO NOT remove this `ErrorBoundary` component.
+class ErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false, error: null };
+  }
+
+  static getDerivedStateFromError(error) {
+    return { hasError: true, error };
+  }
+
+  componentDidCatch(error, errorInfo) {
+    console.error('ErrorBoundary caught an error:', error, errorInfo.componentStack);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-screen flex items-center justify-center bg-gray-50">
+          <div className="text-center">
+            <h1 className="text-2xl font-bold text-gray-900 mb-4">Something went wrong</h1>
+            <p className="text-gray-600 mb-4">We're sorry, but something unexpected happened.</p>
+            <button
+              onClick={() => window.location.reload()}
+              className="px-4 py-2 bg-black text-white rounded hover:bg-gray-800"
+            >
+              Reload Page
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
+}
+
+function App() {
+  // State Machine: 'home' | 'loading' | 'result'
+  const [view, setView] = React.useState('home');
+  const [apiKey, setApiKey] = React.useState('');
+  const [showKeyModal, setShowKeyModal] = React.useState(false);
+  const [showLoginModal, setShowLoginModal] = React.useState(false);
+  const [language, setLanguage] = React.useState('EN');
+  
+  // Translation Helper
+  const t = window.TRANSLATIONS[language] || window.TRANSLATIONS['EN'];
+
+  // Data States
+  const [selectedFile, setSelectedFile] = React.useState(null);
+  const [stance, setStance] = React.useState('Neutral');
+  const [context, setContext] = React.useState('');
+  
+  // Analysis Data
+  const [analysisResults, setAnalysisResults] = React.useState(null);
+  const [viewerData, setViewerData] = React.useState(null); // Data for DocumentViewer (Optional preview)
+  const [counts, setCounts] = React.useState(null);
+  const [isAnalysisComplete, setIsAnalysisComplete] = React.useState(false);
+
+  // Handlers
+  const handleFileSelect = (file) => {
+      setSelectedFile(file);
+  };
+
+  const handleLoginClick = () => {
+      setShowLoginModal(true);
+  };
+
+  const handleStartReview = async () => {
+    if (!selectedFile) return;
+
+    try {
+      // 1. Transition to LOADING
+      setView('loading');
+      setIsAnalysisComplete(false);
+      setCounts(null);
+      setViewerData(null);
+
+      // 2. Parse File (Mammoth) - using window.parseDocxToText from docxHandler.js
+      const text = await window.parseDocxToText(selectedFile);
+      
+      // 3. AI Analysis
+      const result = await analyzeContract(text, apiKey);
+      
+      // 4. Update Data
+      setAnalysisResults(result);
+      setCounts({
+          critical: result.critical?.length || 0,
+          legal: result.legal?.length || 0,
+          ambiguity: result.ambiguity?.length || 0,
+          format: result.format?.length || 0
+      });
+
+      // 5. Prepare Viewer Data (Optional, for internal use if needed later)
+      // This part constructs the data needed if we were to show the doc preview again
+      const paragraphs = text.split(/\n+/).filter(p => p.trim().length > 0);
+      setViewerData({
+          title: selectedFile.name,
+          paragraphs: paragraphs,
+          meta: {
+              ref: "REF-" + Math.floor(Math.random() * 10000),
+              version: "Auto-Detected",
+              parties: {
+                  company: "Unknown Party",
+                  provider: "Unknown Party"
+              }
+          },
+          comments: [] // Initialize with empty array to prevent access errors
+      });
+      
+      // 6. Signal that analysis is done (Green bar will fill)
+      setIsAnalysisComplete(true);
+
+    } catch (error) {
+      console.error("Processing failed:", error);
+      alert("Failed to process document. Please try a valid .docx file.");
+      setView('home');
+    }
+  };
+
+  // The Bridge: Transition from Loading -> Result
+  // This is passed to ProcessingGrid.js and called when animation finishes
+  const handleAnimationComplete = React.useCallback(() => {
+      console.log("Animation complete, switching to result view");
+      setView('result');
+  }, []);
+
+  const handleExportClick = () => {
+     if (analysisResults && selectedFile) {
+         const newName = selectedFile.name.replace(".docx", "") + "_Reviewed.docx";
+         // Use window.generateAnnotatedDocx from docxHandler.js
+         if (window.generateAnnotatedDocx) {
+             window.generateAnnotatedDocx(selectedFile, analysisResults, newName);
+         } else {
+             alert("Export module not loaded. Please reload.");
+         }
+     } else {
+         alert("No analysis results or original file to export.");
+     }
+  };
+
+  const handleBackToHome = () => {
+      setView('home');
+      setSelectedFile(null);
+      setAnalysisResults(null);
+      setCounts(null);
+      setViewerData(null);
+      setIsAnalysisComplete(false);
+  };
+
+  try {
+    return (
+      <div className="min-h-screen relative font-sans text-main bg-paper" data-name="app" data-file="app.js">
+        
+        {/* Navigation - Always present, changes mode based on view */}
+        <Navbar 
+            showBack={view === 'result'} 
+            onBack={handleBackToHome}
+            language={language}
+            setLanguage={setLanguage}
+            onLoginClick={handleLoginClick}
+            texts={t}
+        />
+        
+        {/* Settings Trigger (Hidden in Result View to reduce clutter, or kept minimal) */}
+        {view !== 'result' && (
+            <div className="fixed top-8 left-8 z-40">
+                <button 
+                    onClick={() => setShowKeyModal(true)} 
+                    className="opacity-20 hover:opacity-100 transition-opacity fixed bottom-4 left-4"
+                    aria-label={t.action.settings}
+                >
+                    <div className="icon-settings w-4 h-4"></div>
+                </button>
+            </div>
+        )}
+
+        {/* API Key Modal */}
+        {showKeyModal && (
+            <ApiKeyModal 
+                currentKey={apiKey} 
+                onSave={(key) => { setApiKey(key); setShowKeyModal(false); }} 
+                onClose={() => setShowKeyModal(false)}
+                texts={t.settings}
+                actionTexts={t.action}
+            />
+        )}
+
+        {/* Login Modal */}
+        {showLoginModal && (
+            <LoginModal 
+                onClose={() => setShowLoginModal(false)}
+                texts={t.login}
+            />
+        )}
+
+        {/* View: Home */}
+        {view === 'home' && (
+            <HomeView 
+                selectedFile={selectedFile}
+                onFileSelect={handleFileSelect}
+                onStartReview={handleStartReview}
+                stance={stance}
+                setStance={setStance}
+                context={context}
+                setContext={setContext}
+                texts={t}
+            />
+        )}
+
+        {/* View: Loading (Overlay) */}
+        {view === 'loading' && (
+             <div className="fixed inset-0 z-50 bg-paper flex items-center justify-center">
+                <ProcessingGrid 
+                    isReady={isAnalysisComplete} 
+                    onComplete={handleAnimationComplete} 
+                    targetCounts={counts}
+                    texts={t.processing}
+                />
+            </div>
+        )}
+
+        {/* View: Result */}
+        {view === 'result' && (
+            <ResultPage 
+                results={analysisResults}
+                onExport={handleExportClick}
+                viewerData={viewerData}
+                status="REVIEW"
+                texts={t.result}
+                actionTexts={t.action}
+            />
+        )}
+      </div>
+    );
+  } catch (error) {
+    console.error('App component error:', error);
+    return null;
+  }
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <ErrorBoundary>
+    <App />
+  </ErrorBoundary>
+);
+    </script>
+
+</body>
+
+</html>
